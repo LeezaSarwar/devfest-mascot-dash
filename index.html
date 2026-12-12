@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b1a" />
+  <meta name="description" content="Mascot Dash – An arcade endless runner built for DEVFEST Karachi 2026. Jump, double-jump, dodge neon obstacles, and collect DevCoins!" />
+  <title>Mascot Dash – DEVFEST Karachi 2026</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mascot-icon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Full-bleed Game Canvas -->
+    <canvas id="gameCanvas" aria-label="Mascot Dash Game Canvas"></canvas>
+
+    <!-- Persistent Top-Right Utility Controls (Landing & Global Sound) -->
+    <div class="top-utility-bar" id="landingUtilities">
+      <div class="event-pill" aria-label="DEVFEST Karachi 2026">
+        <span class="dot-cluster" aria-hidden="true">
+          <span class="dot dot-blue"></span>
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </span>
+        <span>DEVFEST KARACHI 2026</span>
+      </div>
+      <button id="soundToggleLanding" class="icon-btn" type="button" aria-label="Toggle Sound" title="Mute / Unmute Sound (M)">
+        <span class="sound-icon-on" aria-hidden="true">🔊</span>
+        <span class="sound-icon-off hidden" aria-hidden="true">🔇</span>
+      </button>
+    </div>
+
+    <!-- ==================== LANDING SCREEN ==================== -->
+    <section id="landingScreen" class="screen-overlay active" aria-labelledby="gameTitle">
+      <div class="landing-card glass-panel">
+        <div class="mascot-badge-wrap">
+          <img src="assets/mascot-icon.svg" alt="Kora-Bit Mascot" class="mascot-emblem" width="76" height="76" />
+          <div class="badge-glow" aria-hidden="true"></div>
+        </div>
+
+        <p class="kicker">GDG KOLACHI • ARCADE EDITION</p>
+        <h1 id="gameTitle" class="game-logo">
+          <span class="logo-mascot">MASCOT</span>
+          <span class="logo-dash">DASH</span>
+        </h1>
+        <p class="tagline">Sprint across Neon Karachi, leap over cyber barriers &amp; collect DevCoins!</p>
+
+        <div class="best-score-banner">
+          <div class="stat-chip">
+            <span class="stat-label">BEST SCORE</span>
+            <span id="landingBestScore" class="stat-value mono">0</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-chip">
+            <span class="stat-label">BEST COINS</span>
+            <span id="landingBestCoins" class="stat-value mono gold">0</span>
+          </div>
+        </div>
+
+        <div class="cta-group">
+          <button id="playNowBtn" class="btn btn-primary btn-lg" type="button">
+            <span class="btn-icon" aria-hidden="true">▶</span>
+            <span>PLAY NOW</span>
+          </button>
+          <button id="howToPlayBtn" class="btn btn-secondary" type="button">
+            <span class="btn-icon" aria-hidden="true">?</span>
+            <span>HOW TO PLAY</span>
+          </button>
+        </div>
+
+        <div class="quick-controls-hint" aria-hidden="true">
+          <span><kbd>SPACE</kbd> / <kbd>↑</kbd> / <kbd>TAP</kbd> Jump &amp; Double Jump</span>
+          <span><kbd>P</kbd> Pause</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO PLAY MODAL ==================== -->
+    <section id="howToPlayModal" class="screen-overlay modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="howToPlayTitle">
+      <div class="modal-card glass-panel">
+        <div class="modal-header">
+          <h2 id="howToPlayTitle">HOW TO PLAY</h2>
+          <button id="closeHowToPlayBtn" class="icon-btn icon-btn-sm" type="button" aria-label="Close How to Play">✕</button>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-item">
+            <div class="guide-badge cyan">1</div>
+            <div>
+              <h3>Jump &amp; Double Jump</h3>
+              <p>Press <kbd>Space</kbd>, <kbd>↑</kbd>, <kbd>W</kbd>, or <strong>Tap</strong> anywhere to jump. Press again mid-air for a neon <strong>Double Jump</strong>!</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-badge blue">2</div>
+            <div>
+              <h3>Quick Drop</h3>
+              <p>Press <kbd>↓</kbd> or <kbd>S</kbd> (or tap <strong>DROP</strong> on mobile) while airborne to snap back to the track faster.</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-badge yellow">3</div>
+            <div>
+              <h3>Collect DevCoins</h3>
+              <p>Grab spinning golden coins for <strong>+25 pts</strong> each. Chain coin streaks quickly to build combo bonuses!</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <div class="guide-badge red">4</div>
+            <div>
+              <h3>Dodge Neon Hazards</h3>
+              <p>Watch out for laser barriers, data spikes, and hover drones as speed accelerates across city sectors.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="startFromGuideBtn" class="btn btn-primary" type="button">GOT IT — LET'S DASH!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY HUD ==================== -->
+    <header id="gameplayHud" class="gameplay-hud hidden" aria-label="Game Heads-Up Display">
+      <div class="hud-left">
+        <div class="hud-card score-card">
+          <span class="hud-label">SCORE</span>
+          <span id="hudScore" class="hud-value mono">0</span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">BEST</span>
+          <span id="hudBestScore" class="hud-value mono muted-glow">0</span>
+        </div>
+        <div class="hud-card coins-card">
+          <span class="hud-label">COINS</span>
+          <span class="hud-value mono gold">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <span id="hudCoins">0</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="progress-card">
+          <div class="progress-meta">
+            <span id="hudSectorLabel" class="sector-label">SECTOR 01</span>
+            <span id="hudSpeedLabel" class="speed-badge mono">1.0x</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Sector Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hudProgressTrack">
+            <div id="hudProgressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="soundToggleHud" class="icon-btn" type="button" aria-label="Toggle Sound" title="Mute / Unmute Sound (M)">
+          <span class="sound-icon-on" aria-hidden="true">🔊</span>
+          <span class="sound-icon-off hidden" aria-hidden="true">🔇</span>
+        </button>
+        <button id="pauseBtn" class="icon-btn pause-btn" type="button" aria-label="Pause Game" title="Pause (P / Esc)">
+          <span aria-hidden="true">⏸</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Milestone Toast (e.g., NEW BEST / SECTOR UP) -->
+    <div id="milestoneToast" class="milestone-toast" aria-live="polite"></div>
+
+    <!-- ==================== MOBILE TOUCH CONTROLS ==================== -->
+    <div id="touchControls" class="touch-controls hidden" aria-label="Touch Controls">
+      <button id="touchDropBtn" class="touch-btn touch-drop" type="button" aria-label="Fast Drop">
+        <span class="touch-arrow">↓</span>
+        <span class="touch-text">DROP</span>
+      </button>
+      <button id="touchJumpBtn" class="touch-btn touch-jump" type="button" aria-label="Jump or Double Jump">
+        <span class="touch-arrow">↑</span>
+        <span class="touch-text">JUMP</span>
+      </button>
+    </div>
+
+    <!-- ==================== PAUSE OVERLAY ==================== -->
+    <section id="pauseScreen" class="screen-overlay modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <div class="menu-card glass-panel">
+        <p class="kicker">SYSTEM HALTED</p>
+        <h2 id="pauseTitle" class="overlay-title">PAUSED</h2>
+        <div class="pause-stats">
+          <div><span>Score</span><strong id="pauseScore" class="mono">0</strong></div>
+          <div><span>Coins</span><strong id="pauseCoins" class="mono gold">0</strong></div>
+        </div>
+        <div class="cta-stack">
+          <button id="resumeBtn" class="btn btn-primary" type="button">▶ RESUME</button>
+          <button id="pauseRestartBtn" class="btn btn-secondary" type="button">↻ RESTART</button>
+          <button id="pauseSoundBtn" class="btn btn-ghost" type="button">🔊 SOUND: ON</button>
+          <button id="pauseHomeBtn" class="btn btn-ghost" type="button">⌂ HOME</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAME OVER SCREEN ==================== -->
+    <section id="gameOverScreen" class="screen-overlay modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+      <div class="menu-card glass-panel gameover-card">
+        <div id="newHighScoreBadge" class="new-best-pill hidden">★ NEW HIGH SCORE! ★</div>
+        <p class="kicker">RUN TERMINATED</p>
+        <h2 id="gameOverTitle" class="overlay-title danger-text">GAME OVER</h2>
+
+        <div class="gameover-stats-grid">
+          <div class="go-stat primary-stat">
+            <span class="go-label">FINAL SCORE</span>
+            <span id="finalScore" class="go-value mono">0</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-label">BEST SCORE</span>
+            <span id="finalBestScore" class="go-value mono cyan">0</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-label">COINS COLLECTED</span>
+            <span id="finalCoins" class="go-value mono gold">0</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-label">TOP SPEED</span>
+            <span id="finalSpeed" class="go-value mono green">1.0x</span>
+          </div>
+        </div>
+
+        <div class="cta-stack">
+          <button id="playAgainBtn" class="btn btn-primary btn-lg" type="button">↻ PLAY AGAIN</button>
+          <button id="homeBtn" class="btn btn-secondary" type="button">⌂ HOME</button>
+        </div>
+        <p class="restart-hint">Press <kbd>Space</kbd> or <kbd>Enter</kbd> to play again</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
