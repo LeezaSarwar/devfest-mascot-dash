@@ -100,4 +100,4 @@ Full Stack Developer & AI Creator
 
 - LinkedIn: https://linkedin.com/in/leeza-sarwar/
 - GitHub: https://github.com/LeezaSarwar
-- Portfolio: https://leeza-sarwar.vercel.app
+
